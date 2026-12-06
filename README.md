@@ -3,7 +3,7 @@
 Interactive upgrade browser for DRG: Rogue Core.
 
 Last updated for Early Access Update 3.4, released 2026-11-19.  
-Game data taken from https://deeprockgalactic.wiki.gg
+Game data taken from https://deeprockgalactic.wiki.gg  
 Tagging and tag taxonomy done by myself.
 
 ## Features
