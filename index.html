@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rogue Core Upgrade Browser</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="top-controls">
+
+  <div class="left-controls">
+    <h1>Rogue Core Upgrade Browser</h1>
+
+    <div class="file-search-row">
+      <label>
+        CSV file:
+        <input
+          type="file"
+          id="csvFile"
+          accept=".csv,text/csv"
+        >
+      </label>
+
+      <input
+        id="search"
+        type="search"
+        placeholder="Search name, description, notes, or tags…"
+        disabled
+      >
+    </div>
+  </div>
+
+  <section class="rarity-bar">
+    <h2>Rarity</h2>
+
+    <div id="rarityFilters"></div>
+
+    <div class="rarity-actions">
+      <button id="selectAllRarities" type="button">
+        Select all
+      </button>
+
+      <button id="selectNoRarities" type="button">
+        Select none
+      </button>
+    </div>
+  </section>
+
+</div>
+<div class="filters">
+  <section class="panel">
+    <div class="tags-header">
+      <h2>Tags</h2>
+      <button id="clearTags" type="button" disabled>
+        Clear tag filters
+      </button>
+    </div>
+    <div id="tagFilters" class="filter-list"></div>
+  </section>
+</div>
+<div id="summary">Select a CSV file.</div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Rarity</th><th>Names</th><th>Description</th><th>Additional Notes</th><th>Tag</th></tr></thead>
+<tbody id="tableBody"></tbody>
+</table>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
