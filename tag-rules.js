@@ -80,7 +80,7 @@ export const TAG_ASSIGNMENT_RULES = [
       containsWordPrefix(tag, "heal") &&
       !tag.includes("low") &&
       !tag.includes("taking") &&
-      !tag.includes("ennemy") &&
+      !tag.includes("enemy") &&
       !tag.includes("reduced")
   },
   {
@@ -141,12 +141,13 @@ export const TAG_ASSIGNMENT_RULES = [
   {
     category: "RISKY",
     matches: tag =>
-      containsWordPrefix(tag, "deplet") ||
+      !tag.includes("enemy") &&
+      (containsWordPrefix(tag, "deplet") ||
       containsWordPrefix(tag, "expir") ||
       containsWordPrefix(tag, "low") ||
       tag.includes("on taking") ||
       tag.includes("reduced") ||
-      tag.includes("still")
+      tag.includes("still"))
   },
   {
     category: "MOBILITY & POSITIONING",

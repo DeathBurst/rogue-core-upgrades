@@ -38,7 +38,7 @@
 }
 
 body {
-  margin: var(--space-lg);
+  margin: var(--space-md) var(--space-lg) var(--space-lg);
 }
 
 h1 {
@@ -58,10 +58,27 @@ button {
 .top-controls {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-start;
+  align-items: flex-start;
+
   gap: var(--space-lg);
-  margin-bottom: 0.2rem;
+  margin-bottom: var(--space-md);
+}
+
+.title-column {
+  width: 22.5rem;
+}
+
+.tags-column {
+  width: 20.5rem;
+
+  display: flex;
+  flex-direction: column;
+
+  /*
+   * Ride the bottom of the row so the search field lines up with the
+   * bottom of the rarity box, which is the tallest element.
+   */
+  align-self: flex-end;
 }
 
 .toolbar {
@@ -76,37 +93,15 @@ input[type="file"] {
 }
 
 #search {
-  min-width: min(28rem, 90vw);
+  width: 100%;
+  min-width: 0;
   padding: 0.55rem 0.7rem;
 }
 
 
 /* ==========================================================================
-   Shared panels and controls
+   Shared controls
    ========================================================================== */
-
-.panel {
-  min-width: 0;
-  padding: var(--space-md);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-}
-
-.panel h2 {
-  font-size: 1rem;
-}
-
-.filters {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.filters > .panel:last-child {
-  flex: 1 1 auto;
-  min-width: 0;
-}
 
 .actions {
   display: flex;
@@ -122,9 +117,7 @@ input[type="file"] {
 .rarity-bar {
   display: grid;
   grid-template-columns:
-    max-content
-    repeat(2, minmax(7.5rem, max-content))
-    max-content;
+    repeat(3, max-content); 
   grid-template-rows: repeat(3, auto);
 
   gap: 0.35rem 0.8rem;
@@ -140,10 +133,9 @@ input[type="file"] {
 
 .rarity-bar h2 {
   grid-column: 1;
-  grid-row: 1 / 4;
-  align-self: start;
+  grid-row: 1;
+  justify-self: center;
 
-  margin-top: 0.1rem;
   font-size: 1rem;
 }
 
@@ -161,7 +153,7 @@ input[type="file"] {
   white-space: nowrap;
 }
 
-/* First column of three rarity values. */
+/* Column 1: Common, Uncommon, Rare. */
 
 #rarityFilters .rarity-label:nth-child(1) {
   grid-column: 2;
@@ -178,7 +170,7 @@ input[type="file"] {
   grid-row: 3;
 }
 
-/* Second column of three rarity values. */
+/* Column 2: Epic, Legendary, Artifacts. */
 
 #rarityFilters .rarity-label:nth-child(4) {
   grid-column: 3;
@@ -195,13 +187,14 @@ input[type="file"] {
   grid-row: 3;
 }
 
+/* Stacked below the heading, sharing the three label rows. */
+
 .rarity-actions {
-  grid-column: 4;
-  grid-row: 1 / 4;
+  grid-column: 1;
+  grid-row: 2 / 4;
 
   display: flex;
   flex-direction: column;
-  align-items: stretch;
   gap: 0.35rem;
 }
 
@@ -217,12 +210,17 @@ input[type="file"] {
 .tags-header {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.6rem;
   margin-bottom: 0.6rem;
 }
 
 .tags-header h2 {
   font-size: 1rem;
+}
+
+#clearTags {
+  margin-right: 1.5rem;
 }
 
 
@@ -284,7 +282,7 @@ input[type="file"] {
 }
 
 .tag-filter.has-no-filtered-results {
-  opacity: 0.75;
+  opacity: 0.65;
 }
 
 
@@ -517,22 +515,17 @@ td.rarity {
 
 @media (max-width: 700px) {
   body {
-    margin: var(--space-md);
+    margin: var(--space-sm) var(--space-md) var(--space-md);
   }
 
-  .top-controls,
-  .filters {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  #search {
-    min-width: 0;
+  .title-column,
+  .tags-column,
+  .rarity-bar {
     width: 100%;
   }
 
   /*
-   * Preserve usability rather than compressing the four-part rarity grid.
+   * Preserve usability rather than compressing the two-column rarity grid.
    */
   .rarity-bar {
     overflow-x: auto;

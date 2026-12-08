@@ -67,19 +67,18 @@ $("csvFile").addEventListener("change", event => {
     }
   });
 });
-$('selectAllRarities').addEventListener('click', () => {
+function setAllRarities(checked) {
   document.querySelectorAll('.rarity-filter').forEach(box => {
-    box.checked = true;
+    box.checked = checked;
   });
 
   applyFilters();
+}
+$('selectAllRarities').addEventListener('click', () => {
+  setAllRarities(true);
 });
 $('selectNoRarities').addEventListener('click', () => {
-  document.querySelectorAll('.rarity-filter').forEach(box => {
-    box.checked = false;
-  });
-
-  applyFilters();
+  setAllRarities(false);
 });
 $('search').addEventListener('input', applyFilters);
 $('clearTags').addEventListener('click', () => {
@@ -396,7 +395,7 @@ function updateAllCategoryStates() {
   sections.reverse().forEach(updateCategoryState);
 }
 
-function updateDynamicTagCounts(filteredRows, filtersActive) {
+function updateDynamicTagCounts(filteredRows, includeFiltersActive, excludeFiltersActive) {
   const counts = new Map();
 
   filteredRows.forEach(row => {
@@ -420,12 +419,12 @@ function updateDynamicTagCounts(filteredRows, filtersActive) {
 
     button.classList.toggle(
       "has-filtered-results",
-      filtersActive && count > 0
+      includeFiltersActive && count > 0
     );
 
     button.classList.toggle(
       "has-no-filtered-results",
-      filtersActive && count === 0
+      (includeFiltersActive || excludeFiltersActive) && count === 0
     );
   });
 }
@@ -465,22 +464,9 @@ function applyFilters() {
 
   const query = $('search').value.trim().toLocaleLowerCase();
 
-  const rarityButtons = [
-    ...document.querySelectorAll(".rarity-filter")
-  ];
-  
-  const rarityFilterActive =
-    rarityButtons.some(box => !box.checked);
-  
-  const tagFilterActive =
-    included.size > 0; //||
-//    excluded.size > 0;
-  
-  const filtersActive =
-//    rarityFilterActive ||
-    tagFilterActive; // ||
-//    query.length > 0;
-    
+  // Includes highlight matching tags; excludes only dim tags with no results.
+  const includeFiltersActive = included.size > 0;
+  const excludeFiltersActive = excluded.size > 0;
   const filtered = allRows.filter(row => {
     const rowRarities = parseRarities(row.Rarity);
 
@@ -505,7 +491,7 @@ function applyFilters() {
     return !query || haystack.includes(query);
   });
   renderTable(filtered);
-  updateDynamicTagCounts(filtered, filtersActive);
+  updateDynamicTagCounts(filtered, includeFiltersActive, excludeFiltersActive);
   
   $("summary").textContent =
     `${filtered.length} of ${allRows.length} upgrades shown`;
@@ -542,8 +528,8 @@ function renderTable(rows) {
   const fragment = document.createDocumentFragment();
   rows.forEach(row => {
     const tr = document.createElement('tr');
-    const values = [row.Rarity, row.Names, row.Description, row['Additional Notes'], row.Tag];
-    const classes = ['rarity', 'name', 'description', 'notes', 'tags'];
+    const values = [row.Rarity, row.Names, row.Description, row.Tag, row['Additional Notes']];
+    const classes = ['rarity', 'name', 'description', 'tags', 'notes'];
     values.forEach((value, i) => {
       const td = document.createElement("td");
       td.className = classes[i];
