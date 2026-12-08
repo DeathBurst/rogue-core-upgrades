@@ -53,6 +53,9 @@ $("csvFile").addEventListener("change", event => {
 
   if (!file) return;
 
+  // Clear the picker so re-selecting the same file fires "change" again.
+  event.target.value = "";
+
   Papa.parse(file, {
     header: true,
     skipEmptyLines: "greedy",
