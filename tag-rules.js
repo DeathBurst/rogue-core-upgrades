@@ -120,6 +120,11 @@ export const TAG_ASSIGNMENT_RULES = [
       tag.includes("explosion")
   },
   {
+    category: "Grenade",
+    matches: tag =>
+      tag.includes("grenade")
+  },
+  {
     category: "CDR / Reload",
     matches: tag =>
       tag.includes("cdr") ||
@@ -164,6 +169,11 @@ export const TAG_ASSIGNMENT_RULES = [
     matches: tag =>
       !tag.includes("move") &&
       tag.includes("speed")
+  },
+  {
+    category: "Ammo",
+    matches: tag =>
+      tag.includes("ammo")
   },
 ];
 

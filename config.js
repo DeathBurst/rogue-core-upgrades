@@ -15,6 +15,6 @@ export const requiredColumns = [
   "Tag"
 ];
 
-export const dataFile = "./upgrades.csv";
+export const dataFile = "./upgrades-v0.4-WIP.csv";
 
 export const positiveValueColor = "#32a852";

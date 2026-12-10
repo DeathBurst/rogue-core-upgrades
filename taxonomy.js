@@ -6,10 +6,10 @@ export const TAG_TAXONOMY = {
       "All-Elemental": {
         Fire: {},
         Ice: {},
+        Electric: {},
         Poison: {},
         Acid: {},
         Rad: {},
-        Electric: {}
       }
     }
   },
@@ -28,6 +28,7 @@ export const TAG_TAXONOMY = {
     Crit: {},
     Weakpoint: {},
     Explosion: {},
+    Grenade: {},
     Ability: {},
     "CDR / Reload": {}
   },
@@ -37,7 +38,9 @@ export const TAG_TAXONOMY = {
   },
   RISKY: {},
   TEAMWORK: {},
-  OTHER: {}
+  OTHER: {
+    Ammo: {},
+  }
 };
 
 export const CATEGORY_LAYOUT = {

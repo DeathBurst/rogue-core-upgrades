@@ -2,8 +2,8 @@
 
 Interactive upgrade browser for DRG: Rogue Core.
 
-Last updated for Early Access Update 3.4, released 2026-11-19.  
-Game data taken from https://deeprockgalactic.wiki.gg  
+Data collection in progress for Early Access Update 4, released 2026-12-09.  
+Game data taken from https://deeprockgalactic.wiki.gg  for Update 3.4, completed manually for Update 4.
 Tagging and tag taxonomy done by myself.
 
 ## Features
@@ -16,4 +16,4 @@ Tagging and tag taxonomy done by myself.
 
 ## Data
 
-Upgrade data is stored in `upgrades.csv`.
+Upgrade data is stored in `upgrades-vXXX.csv`.
