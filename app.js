@@ -7,7 +7,9 @@ import {
 
 import {
   TAG_TAXONOMY,
-  CATEGORY_LAYOUT
+  CATEGORY_LAYOUT,
+  CATEGORY_ICONS,
+  TAG_SORT_WEIGHTS
 } from "./taxonomy.js";
 
 import {
@@ -163,8 +165,12 @@ $('rarityFilters').replaceChildren(...rarities.map(({name, color}) => {
     }
   }
 
+  const weightOf = tag =>
+    TAG_SORT_WEIGHTS.find(rule => rule.test(tag))?.weight ?? 0;
+
   for (const entries of tagsByCategory.values()) {
     entries.sort((a, b) =>
+      (weightOf(a.display) - weightOf(b.display)) ||
       a.display.localeCompare(
         b.display,
         undefined,
@@ -218,8 +224,20 @@ $('rarityFilters').replaceChildren(...rarities.map(({name, color}) => {
     categoryButton.title =
       `Change every tag control under ${name}`;
 
-    const title = document.createElement("strong");
-    title.textContent = name;
+    const icon = CATEGORY_ICONS[name];
+
+    const title = icon
+      ? document.createElement("img")
+      : document.createElement("strong");
+
+    if (icon) {
+      title.src = icon.src;
+      title.alt = icon.label;
+      title.title = icon.label;
+      title.className = "taxonomy-icon";
+    } else {
+      title.textContent = name;
+    }
 
     heading.append(categoryButton, title);
 
@@ -527,6 +545,28 @@ function appendTextWithPositiveValues(element, value) {
   );
 }
 
+function buildRowIcons(tagValue) {
+  const seen = new Set();
+  const wrap = document.createElement("span");
+  wrap.className = "row-icons";
+
+  for (const tag of parseTags(tagValue)) {
+    for (const category of categoriesForTag(tag)) {
+      const icon = CATEGORY_ICONS[category];
+      if (!icon || seen.has(category)) continue;
+      seen.add(category);
+
+      const img = document.createElement("img");
+      img.src = icon.src;
+      img.alt = icon.label;
+      img.title = icon.label;
+      wrap.append(img);
+    }
+  }
+
+  return wrap.childElementCount ? wrap : null;
+}
+
 function renderTable(rows) {
   const fragment = document.createDocumentFragment();
   rows.forEach(row => {
@@ -556,6 +596,10 @@ function renderTable(rows) {
           td.appendChild(span);
         });
       } else {
+        if (i === 2) {
+          const icons = buildRowIcons(row.Tag);
+          if (icons) td.appendChild(icons);
+        }
         appendTextWithPositiveValues(td, value);
       }
 

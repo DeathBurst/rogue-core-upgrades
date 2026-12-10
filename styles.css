@@ -332,7 +332,7 @@ input[type="file"] {
 /* Indented tree branches for nested categories. */
 
 .taxonomy-category:not(.root-category) {
-  margin: 0.2rem 0 0 0.4rem;
+  margin: 0 0 0 0.4rem;
   padding-left: 0.4rem;
   border-left: 1px solid var(--branch-color);
 }
@@ -351,6 +351,15 @@ input[type="file"] {
 .root-category > .taxonomy-heading strong {
   font-size: 0.92rem;
   text-transform: uppercase;
+}
+
+.taxonomy-heading .taxonomy-icon {
+  width: 2.2em;
+  height: 2.2em;
+  padding: 0.15em;
+  border-radius: 50%;
+  background: #c8c8c8;
+  object-fit: contain;
 }
 
 .taxonomy-children {
@@ -446,6 +455,22 @@ td.rarity {
   min-width: 24rem;
 }
 
+.row-icons {
+  display: inline-flex;
+  gap: 0.15rem;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.row-icons img {
+  width: 1.2em;
+  height: 1.2em;
+  padding: 0.1em;
+  border-radius: 50%;
+  background: #c8c8c8;
+  object-fit: contain;
+}
+
 .notes {
   min-width: 14rem;
 }
@@ -469,13 +494,13 @@ td.rarity {
    Put a nested category heading beside its direct tags.
    ========================================================================== */
 
-@media (min-width: 800px) {
+@media (min-width: 985px) {
   .taxonomy-category:not(.root-category) {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
 
     gap: 0.3rem 0.45rem;
-    align-items: start;
+    align-items: center;
   }
 
   .taxonomy-category:not(.root-category)
@@ -506,6 +531,18 @@ td.rarity {
     > .taxonomy-children
     > .taxonomy-category {
     grid-column: 1 / -1;
+  }
+
+  /*
+   * Hairline between sibling categories, using the lighter border grey.
+   * No extra spacing: the grid row-gap already separates the blocks.
+   */
+  #tagFilters .layout-tree
+    .taxonomy-children
+    > .taxonomy-category
+    + .taxonomy-category {
+    border-top: 1px solid var(--branch-color);
+    padding-top: 0.3rem;
   }
 }
 
