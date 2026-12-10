@@ -216,7 +216,7 @@ export const TAG_SORT_WEIGHTS = [
   },
   {
     weight: 1,
-    test: tag => /^(?:on|while|when|after|at|upon)\b/i.test(tag)
+    test: tag => /^(?:on)\b/i.test(tag)
   },
   {
     weight: 2,
