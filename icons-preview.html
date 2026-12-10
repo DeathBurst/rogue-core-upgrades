@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Icon reference — taxonomy</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    font-family: system-ui, sans-serif;
+  }
+
+  body {
+    margin: 1.5rem;
+    max-width: 62rem;
+  }
+
+  h1 { font-size: 1.3rem; margin: 0 0 0.25rem; }
+  h2 { font-size: 1rem; margin: 2rem 0 0.5rem; }
+  p.note { margin: 0 0 1rem; font-size: 0.85rem; opacity: 0.75; }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid #8886;
+    border-radius: 0.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .chip-row.light { background: #fff; color: #111; }
+  .chip-row.dark { background: #1c1c1c; color: #eee; }
+
+  .chip-icon {
+    width: 1.6em;
+    height: 1.6em;
+    padding: 0.15em;
+    border-radius: 50%;
+    background: #c8c8c8;
+    object-fit: contain;
+    vertical-align: middle;
+  }
+
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 0.35rem 0.5rem; border-bottom: 1px solid #8884; }
+  th { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; opacity: 0.7; }
+
+  td.icon-cell { width: 4.5rem; }
+  td.icon-cell img {
+    width: 48px;
+    height: 48px;
+    padding: 5px;
+    border-radius: 50%;
+    background: #c8c8c8;
+    object-fit: contain;
+    display: block;
+  }
+
+  code { font-size: 0.85em; }
+  tr.todo td:first-child::after { content: "!"; color: #c62828; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<h1>Taxonomy icons</h1>
+<p class="note">Icon-only headings at real UI size (1.6em) on light and dark page backgrounds, then an enlarged table with sources. Rows marked in red are known-wrong stand-ins (see TODO-linux.md).</p>
+
+<div class="chip-row light" id="row-light"></div>
+<div class="chip-row dark" id="row-dark"></div>
+
+<h2>Files</h2>
+<table>
+  <thead>
+    <tr><th>Icon</th><th>File</th><th>Taxonomy slot</th><th>Source</th></tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<h2>Enhancement icons</h2>
+<p class="note">Not wired into the taxonomy — a pool to choose from, e.g. the monochrome crit/weakpoint alternatives.</p>
+
+<table>
+  <thead>
+    <tr><th>Icon</th><th>File</th><th>Enhancement</th><th>Source</th></tr>
+  </thead>
+  <tbody id="enh-rows"></tbody>
+</table>
+
+<script>
+const ICONS = [
+  ["element-fire.png",         "Fire",                     "Icon_Element_Fire_Colored",        false],
+  ["element-ice.png",          "Ice",                      "Icon_Element_Ice_Colored",         false],
+  ["element-electricity.png",  "Electricity",              "Icon_Element_Electricity_Colored", false],
+  ["element-poison.png",       "Poison",                   "Icon_Element_Poison_Colored",      false],
+  ["element-acid.png",         "Acid",                     "Icon_Acid_Coloured",               false],
+  ["element-radiation.png",    "Radiation",                "Icon_Element_Radiation_Colored",   false],
+  ["cat-stun.png",             "STATUS › Stun",            "Icon_Upgrade_Stun_Colored",        false],
+  ["cat-slow.png",             "STATUS › Slow",            "Icon_Upgrade_Slowdown_Colored",    false],
+  ["cat-block.png",            "SURVIVABILITY › Block",    "Icon_Block_Chance",                false],
+  ["cat-damage-resistance.png","SURVIVABILITY › Damage Resistance", "Icon_Upgrade_Resistance",   false],
+  ["cat-stone-skin.png",       "SURVIVABILITY › Stone Skin","Icon_StoneSkin",                  false],
+  ["cat-armor.png",            "SURVIVABILITY › Armor",    "Icon_RC_Upgrades_Armor",           false],
+  ["cat-health.png",           "SURVIVABILITY › Health",   "Icon_RC_Upgrades_Health",          false],
+  ["cat-revive.png",           "SURVIVABILITY › Revive",   "Icon_Damage_Revive_Speed",         false],
+  ["cat-raw-damage.png",       "DAMAGE › Raw damage",      "Icon_DamageGeneral",               false],
+  ["cat-melee.png",            "DAMAGE › Melee",           "Upgrade_Melee_Icon",               false],
+  ["cat-pickaxe.png",          "DAMAGE › Melee › Pickaxe", "Icon_Damage_MeleeDamage",          false],
+  ["cat-crit.png",             "DAMAGE › Crit",            "Icon_Damage_CriticalChance",       false],
+  ["cat-weakpoint.png",        "DAMAGE › Weakpoint",       "Icon_Enhancement_Marksman",        false],
+  ["cat-explosion.png",        "DAMAGE › Explosion",       "Icon_Damage_Type_Explosion_RC",    false],
+  ["cat-grenade.png",          "DAMAGE › Grenade",         "Icon_Radius",                      true],
+  ["cat-ability.png",          "DAMAGE › Ability",         "Icon_Upgrade_ChargeUp",            true],
+  ["cat-cdr-reload.png",       "DAMAGE › CDR / Reload",    "Icon_Cooldown",                    false],
+  ["cat-mobility.png",         "MOBILITY & POSITIONING › Mobility",     "Icon_Enhancement_RunningBlades", false],
+  ["cat-interactions.png",     "MOBILITY & POSITIONING › Interactions", "Icon_Damage_Interaction_Speed", false],
+  ["cat-ammo.png",             "OTHER › Ammo",             "Icon_Enhancement_AmmoPouch",       false]
+];
+
+for (const id of ["row-light", "row-dark"]) {
+  const row = document.getElementById(id);
+
+  for (const [file, slot] of ICONS) {
+    const img = document.createElement("img");
+    img.className = "chip-icon";
+    img.src = "icons/" + file;
+    img.alt = slot;
+    img.title = slot;
+    row.append(img);
+  }
+}
+
+const tbody = document.getElementById("rows");
+
+for (const [file, slot, source, todo] of ICONS) {
+  const tr = document.createElement("tr");
+  if (todo) tr.className = "todo";
+
+  const cell = document.createElement("td");
+  cell.className = "icon-cell";
+  const img = document.createElement("img");
+  img.src = "icons/" + file;
+  img.alt = slot;
+  cell.append(img);
+
+  const name = document.createElement("td");
+  name.innerHTML = "<code>" + file + "</code>";
+
+  const slotCell = document.createElement("td");
+  slotCell.textContent = slot;
+
+  const srcCell = document.createElement("td");
+  srcCell.innerHTML = "<code>" + source + ".png</code>";
+
+  tr.append(cell, name, slotCell, srcCell);
+  tbody.append(tr);
+}
+
+const ENHANCEMENTS = [
+  ["enhance-ammo-pouch.png",        "Ammo Pouch",        "Icon_Enhancement_AmmoPouch"],
+  ["enhance-armor-pack.png",        "Armour Pack",       "Icon_Enhancement_ArmorPack"],
+  ["enhance-battering-ram.png",     "Battering Ram",     "Icon_Damage_ArmorBreak"],
+  ["enhance-breathing-room.png",    "Breathing Room",    "Icon_Enhancement_BreathingRoom"],
+  ["enhance-bullseye.png",          "Bullseye",          "Icon_Damage_CriticalChance"],
+  ["enhance-cushion.png",           "Cushion",           "Icon_Enhancement_Cushion"],
+  ["enhance-deadeye.png",           "Deadeye",           "Icon_Damage_CriticalDamage"],
+  ["enhance-extra-padding.png",     "Extra Padding",     "Icon_Enhancement_Extra_Padding"],
+  ["enhance-handle-grip.png",       "Handle Grip",       "Icon_Enhancement_HandleGrip"],
+  ["enhance-healthy.png",           "Healthy",           "Icon_Enhancement_HealthyTier"],
+  ["enhance-marksman.png",          "Marksman",          "Icon_Enhancement_Marksman"],
+  ["enhance-miners-gear.png",       "Miner's Gear",      "Icon_Enhancement_MinersGear"],
+  ["enhance-nimble.png",            "Nimble",            "Icon_Enhancement_Nimble"],
+  ["enhance-pommel-rebalancing.png","Pommel Rebalancing", "Icon_Enhancement_PommelRebalancing"],
+  ["enhance-resilience.png",        "Resilience",        "Icon_Enhancement_Resilience"],
+  ["enhance-resupplier.png",        "Resupplier",        "Icon_Enhancement_Resupplier"],
+  ["enhance-running-blades.png",    "Running Blades",    "Icon_Enhancement_RunningBlades"],
+  ["enhance-skull-crusher.png",     "Skull Crusher",     "Icon_Enhancement_SkullCrusher"],
+  ["enhance-steady-aim.png",        "Steady Aim",        "Icon_Damage_WeakpointDamage"],
+  ["enhance-sweet-tooth.png",       "Sweet Tooth",       "Icon_Enhancement_SweetTooth"],
+  ["enhance-technical-reload.png",  "Technical Reload",  "Icon_Enhancement_TechnicalReload"],
+  ["enhance-thermal-insulation.png","Thermal Insulation", "Icon_Enhancement_Elementalist"],
+  ["enhance-trigger-discipline.png","Trigger Discipline", "Icon_Enhancement_TriggerDiscipline"],
+  ["enhance-unstoppable.png",       "Unstoppable",       "Icon_Enhancement_Unstoppable"]
+];
+
+const enhTbody = document.getElementById("enh-rows");
+
+for (const [file, name, source] of ENHANCEMENTS) {
+  const tr = document.createElement("tr");
+
+  const cell = document.createElement("td");
+  cell.className = "icon-cell";
+  const img = document.createElement("img");
+  img.src = "icons/" + file;
+  img.alt = name;
+  cell.append(img);
+
+  const fileCell = document.createElement("td");
+  fileCell.innerHTML = "<code>" + file + "</code>";
+
+  const nameCell = document.createElement("td");
+  nameCell.textContent = name;
+
+  const srcCell = document.createElement("td");
+  srcCell.innerHTML = "<code>" + source + ".png</code>";
+
+  tr.append(cell, fileCell, nameCell, srcCell);
+  enhTbody.append(tr);
+}
+</script>
+
+</body>
+</html>
