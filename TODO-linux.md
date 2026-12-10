@@ -18,16 +18,22 @@ Resolved: Crit, Weakpoint, Mobility and Ammo now use monochrome art (`enhance-bu
     - "Synergy" = Secondary condition/trigger that gives an improved effect?  
     => "On weakpoint growth" = "rad synergy" ?? Or "On Rad"?
 
-    # Description style guidelines (Rogue Core upgrade CSV)
 
-Applies to the `Description` column only. Planning phase: no target file yet.
-Terse by default: a fragment is preferable to padded prose.
+# Description style guidelines (Rogue Core upgrade CSV)
+
+These guidelines describe an intended standardized language for Upgrades description.
+Add a new column to the CSV, titled "Standardized description", and fill it with a standardized version of the current "Description" column.
+Terse by default: a fragment is preferable to padded prose, the goal is maximum readability, not elegance.
 
 ## Canonical shape
 
 `When <trigger>, <effect> [for <duration>]. [<cooldown>.]`
 
 Order: trigger → effect → amount → duration → cooldown.
+
+## 0. Cardinal rule
+
+- **G0** When in doubt, do not guess. Record and flag the uncertainty for manual review.
 
 ## 1. Order and length
 
