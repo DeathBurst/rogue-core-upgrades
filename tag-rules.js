@@ -72,7 +72,7 @@ export const TAG_ASSIGNMENT_RULES = [
   },
   {
     category: "Armor",
-    matches: tag => tag.includes("armor") && !tag.includes("low")
+    matches: tag => tag.includes("armor") && !tag.includes("low") && !tag.includes("break")
   },
   {
     category: "Health",
@@ -128,7 +128,8 @@ export const TAG_ASSIGNMENT_RULES = [
     category: "CDR / Reload",
     matches: tag =>
       tag.includes("cdr") ||
-      tag === "reload"
+      tag.includes("reload") ||
+      tag.includes("overheat") 
   },
   {
     category: "Ability",
@@ -156,12 +157,13 @@ export const TAG_ASSIGNMENT_RULES = [
   },
   {
     category: "MOBILITY & POSITIONING",
-    matches: tag => tag.includes("range")
+    matches: tag => tag.includes("range") || tag.includes("flanking")
   },
   {
     category: "Mobility",
     matches: tag =>
-      tag === "jump" ||
+      tag.includes("jump") ||
+      tag.includes("sprint") ||
       tag === "move speed"
   },
   {
