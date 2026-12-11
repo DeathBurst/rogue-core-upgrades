@@ -208,3 +208,28 @@ Class Ability → Ability
 critical hit chance → Crit Chance
 
 The term list is deliberately a draft: it is the part I expect to grow as the next agent encounters new terms, and it lives alongside the guidelines rather than being frozen now.
+
+## Notes on mistakes in the first pass
+
+- Concussive Shots: "gain a 25% chance to apply Stun"
+  - actually a recurring issue in a ton of Upgrades
+- "apply Stun" -> just Stun? Will confirm later.
+- "Against stunned targets," -> When target is stunned
+- Frenzy: TOTEST: stacking behavior and duration
+- how to phrase and where to put "medium or large"?
+- TODO: Frost Harvest, Vigor Charger, Brittle, Cooling Unit, Reloading trick
+  - Bio Charge: parenthesis or full sentence? Smaller or Small
+  - Armor Battery: rephrase with "up to" instead of "while"?
+- While before when? While / if ?
+  - Every X s, while, for every
+- Do all the Upgrades that say "target" and not specifically "enemy" work on allies (with Friendly Fire)??? What about Lootbugs? Are they not "enemy"?
+- just "Ice" or "Ice Damage" ? (idem for all elements, of course) (Or maybe not idem!! Ice is really the only element not dealing damage at all!)
+- deal for Damage stat, not gain? Debatable. Differentiate if the trigger is the damage event itself or not? Too complicated?
+- use its or their for enemy's?
+- redundant "to your target/enemy" (e.g. in Exposing Strike)
+- When you deal XXX Damage, that damage does stuff => XXX Damage does stuff??
+  - but what about edge-cases?
+  - that's basically what I already did for "Power Attack".
+- deal or apply for elemental damage?
+- Ticking Bomb: conscious exception to avoid misunderstanding that you must take 50 damage in a single shot.
+- use "recharge XX Cooldown"?
