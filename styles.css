@@ -447,6 +447,33 @@ td.rarity {
   vertical-align: middle;
 }
 
+.description-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.description-mode {
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.8em;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.description-mode:hover:not(:disabled) {
+  border-color: var(--border-strong);
+}
+
+.description-mode[aria-pressed="true"] {
+  border-color: var(--positive-value-color);
+  color: var(--positive-value-color);
+}
+
 .name {
   min-width: 12rem;
 }

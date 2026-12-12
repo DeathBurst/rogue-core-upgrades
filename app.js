@@ -24,6 +24,8 @@ document.documentElement.style.setProperty(
 );
 
 let allRows = [];
+let descriptionMode = "ingame";
+let standardizedKey = null;
 const $ = id => document.getElementById(id);
 
 
@@ -43,12 +45,50 @@ function processCSVResults(results) {
 
   allRows = results.data;
 
+  standardizedKey = results.meta.fields.find(
+    field =>
+      field.toLocaleLowerCase() === "standardized description"
+  ) || null;
+
+  if (!standardizedKey) descriptionMode = "ingame";
+  updateDescriptionModeButton();
+
   buildFilters();
   $("search").disabled = false;
   $("clearTags").disabled = false;
 
   applyFilters();
 }
+
+function updateDescriptionModeButton() {
+  const button = $("descriptionMode");
+  const standardized = descriptionMode === "standardized";
+
+  button.hidden = !standardizedKey;
+  button.disabled = !standardizedKey;
+  button.textContent = standardized
+    ? "Standardized"
+    : "In-game";
+  button.setAttribute(
+    "aria-pressed",
+    String(standardized)
+  );
+  button.title = standardized
+    ? "Showing standardized descriptions. Click for in-game text."
+    : "Showing in-game descriptions. Click for standardized text.";
+}
+
+$("descriptionMode").addEventListener("click", () => {
+  if (!standardizedKey) return;
+
+  descriptionMode =
+    descriptionMode === "ingame"
+      ? "standardized"
+      : "ingame";
+
+  updateDescriptionModeButton();
+  applyFilters();
+});
 
 $("csvFile").addEventListener("change", event => {
   const file = event.target.files[0];
@@ -507,7 +547,13 @@ function applyFilters() {
       return false;
     }
 
-    const haystack = [row.Names, row.Description, row['Additional Notes'], row.Tag]
+    const haystack = [
+      row.Names,
+      row.Description,
+      standardizedKey ? row[standardizedKey] : "",
+      row['Additional Notes'],
+      row.Tag
+    ]
       .map(value => String(value || '')).join(' ').toLocaleLowerCase();
     return !query || haystack.includes(query);
   });
@@ -567,11 +613,22 @@ function buildRowIcons(tagValue) {
   return wrap.childElementCount ? wrap : null;
 }
 
+function descriptionForRow(row) {
+  if (descriptionMode === "standardized" && standardizedKey) {
+    const standardized =
+      String(row[standardizedKey] || "").trim();
+
+    if (standardized) return standardized;
+  }
+
+  return row.Description;
+}
+
 function renderTable(rows) {
   const fragment = document.createDocumentFragment();
   rows.forEach(row => {
     const tr = document.createElement('tr');
-    const values = [row.Rarity, row.Names, row.Description, row.Tag, row['Additional Notes']];
+    const values = [row.Rarity, row.Names, descriptionForRow(row), row.Tag, row['Additional Notes']];
     const classes = ['rarity', 'name', 'description', 'tags', 'notes'];
     values.forEach((value, i) => {
       const td = document.createElement("td");
