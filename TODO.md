@@ -209,27 +209,27 @@ critical hit chance → Crit Chance
 
 The term list is deliberately a draft: it is the part I expect to grow as the next agent encounters new terms, and it lives alongside the guidelines rather than being frozen now.
 
-## Notes on mistakes in the first pass
+## Notes and comments after the first pass
 
-- Concussive Shots: "gain a 25% chance to apply Stun"
-  - actually a recurring issue in a ton of Upgrades
-- "apply Stun" -> just Stun? Will confirm later.
-- "Against stunned targets," -> When target is stunned
-- Frenzy: TOTEST: stacking behavior and duration
-- how to phrase and where to put "medium or large"?
-- TODO: Frost Harvest, Vigor Charger, Brittle, Cooling Unit, Reloading trick
+- Still TODO (not done at all, or first version really not good): Frost Harvest, Vigor Charger, Brittle, Cooling Unit, Reloading trick
   - Bio Charge: parenthesis or full sentence? Smaller or Small
   - Armor Battery: rephrase with "up to" instead of "while"?
+- Concussive Shots: "gain a 25% chance to apply Stun" => you don't "gain a chance" to use in the future, you don't get a stat increase. Instead, the event in the trigger has itself a chance to generate a bonus effect.  
+  - actually a recurring issue in a ton of other Upgrades, not limited to Concussive Shots. I manually corrected a lot of them, but may have missed some.
+- "apply Stun" -> just Stun (as a verb)? Will confirm later.
+- "Against ..." triggers -> They were not in the plan, but after seeing the result, I kinda like it.
+- how to phrase and where to put "medium or large"? Be consistent "large" vs "larger", "small" vs "smaller"
 - While before when? While / if ?
   - Every X s, while, for every
 - Do all the Upgrades that say "target" and not specifically "enemy" work on allies (with Friendly Fire)??? What about Lootbugs? Are they not "enemy"?
+- deal or apply for elemental damage?
+- is there really a difference between some events strictly applying elemental build-up with no damage at all, and some others which do deal damage? I don't think so, but not sure
 - just "Ice" or "Ice Damage" ? (idem for all elements, of course) (Or maybe not idem!! Ice is really the only element not dealing damage at all!)
 - deal for Damage stat, not gain? Debatable. Differentiate if the trigger is the damage event itself or not? Too complicated?
-- use its or their for enemy's?
-- redundant "to your target/enemy" (e.g. in Exposing Strike)
-- When you deal XXX Damage, that damage does stuff => XXX Damage does stuff??
+- use "its" or "their" for enemy's?
+- redundant "to your target/enemy" that could be deleted without ambiguity (e.g. in Exposing Strike, corrected manually)
+- "When you deal XType Damage, that damage does stuff" => Simplify to "XXX Damage does stuff"??
   - but what about edge-cases?
   - that's basically what I already did for "Power Attack".
-- deal or apply for elemental damage?
-- Ticking Bomb: conscious exception to avoid misunderstanding that you must take 50 damage in a single shot.
-- use "recharge XX Cooldown"?
+- Ticking Bomb: I manually modified and made a conscious exception to avoid the misunderstanding that you must take 50 damage in a single shot.
+- use "recharge XX Cooldown" for discrete events that refill a fraction of the Cooldown gauge? vs events that generally increase the filling rate of the gauge?
